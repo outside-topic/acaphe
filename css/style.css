@@ -157,7 +157,7 @@ section {
     position: relative;
 }
 
-.nav-link::after {
+/* .nav-link::after {
     content: '';
     position: absolute;
     bottom: -5px;
@@ -166,10 +166,50 @@ section {
     height: 2px;
     background-color: var(--accent-color);
     transition: var(--transition);
+} */
+
+.dropdown-toggle::after{
+    display: none;
 }
 
 .nav-link:hover::after {
     width: 100%;
+}
+
+/* Dropdown on Hover for Desktop */
+@media (min-width: 992px) {
+    .nav-item.dropdown:hover .dropdown-menu {
+        display: block;
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+    
+    .dropdown-menu {
+        display: block;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(10px);
+        transition: all 0.3s ease;
+        border: none;
+        box-shadow: var(--shadow-md);
+        border-radius: 10px;
+        padding: 10px 0;
+        min-width: 220px;
+    }
+
+    .dropdown-item {
+        padding: 10px 20px;
+        font-weight: 500;
+        color: var(--primary-color);
+        transition: var(--transition);
+    }
+
+    .dropdown-item:hover {
+        background-color: var(--light-bg);
+        color: var(--accent-color);
+        padding-left: 25px;
+    }
 }
 
 /* Hero Section */
@@ -468,3 +508,126 @@ footer a:hover {
     max-width: 200px;
     margin-bottom: 20px;
 }
+
+/* Benefit Cards */
+.benefit-card {
+    background: var(--white);
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    transition: var(--transition);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    height: 100%;
+}
+
+.benefit-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--accent-color);
+}
+
+.benefit-card i {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 25px;
+    transition: var(--transition);
+}
+
+.benefit-card:hover i {
+    color: var(--accent-color);
+    transform: scale(1.1);
+}
+
+.benefit-card h4 {
+    font-size: 1.25rem;
+    margin-bottom: 15px;
+    color: var(--primary-color);
+}
+
+/* Partner Logos */
+.partners-section {
+    background-color: #fcfcfc;
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+}
+
+.partner-logo-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 50px;
+    opacity: 1;
+    transition: var(--transition);
+}
+
+
+.partner-logo-item {
+    filter: grayscale(100%);
+    transition: var(--transition);
+    max-width: 150px;
+}
+
+.partner-logo-item:hover {
+    filter: grayscale(0%);
+    transform: scale(1.05);
+}
+
+.partner-logo-item img {
+    max-height: 60px;
+    width: auto;
+}
+
+/* Modal Customization */
+.modal-content {
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+}
+
+.modal-header {
+    background: linear-gradient(135deg, var(--primary-color), #2a2f6a);
+    color: var(--white);
+    padding: 25px 30px;
+    border: none;
+}
+
+.modal-title{
+    color: #fff;
+}
+
+.modal-header .btn-close {
+    filter: brightness(0) invert(1);
+    opacity: 1;
+}
+
+.modal-body {
+    padding: 40px;
+}
+
+.form-label {
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+}
+
+.form-control, .form-select {
+    padding: 12px 20px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    font-size: 0.95rem;
+    transition: var(--transition);
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 4px rgba(251, 176, 70, 0.1);
+}
+
+.modal-footer {
+    padding: 20px 40px 40px;
+    border: none;
+}
+
